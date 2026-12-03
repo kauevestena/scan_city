@@ -40,6 +40,22 @@ describe('parseDebugFlags', () => {
     expect(flags).toEqual({ ...NO_DEBUG, debug: true });
   });
 
+  it('ignora a URL no build publicado e a aceita no build de QA', () => {
+    window.history.replaceState(null, '', '/?debug=1&money=7&screen=SOUNDBOARD');
+    resetDebugFlagsCache();
+    vi.stubEnv('PROD', true);
+    vi.stubEnv('MODE', 'production');
+    try {
+      expect(getDebugFlags()).toEqual(NO_DEBUG);
+      vi.stubEnv('MODE', 'qa');
+      expect(getDebugFlags()).toMatchObject({ money: 7, screen: 'SOUNDBOARD' });
+    } finally {
+      vi.unstubAllEnvs();
+      window.history.replaceState(null, '', '/');
+      resetDebugFlagsCache();
+    }
+  });
+
   it('getDebugFlags lê a URL atual uma vez', () => {
     window.history.replaceState(null, '', '/?debug=1&money=7');
     resetDebugFlagsCache();

@@ -13,6 +13,7 @@ export interface ModalProps {
   title: string;
   onClose?: () => void;
   size?: ModalSize;
+  overlayClassName?: string;
   /** Permite fechar com Esc, com o botão ✕ e clicando fora. */
   dismissable?: boolean;
   footer?: ReactNode;
@@ -33,6 +34,7 @@ export function Modal({
   title,
   onClose,
   size = 'md',
+  overlayClassName,
   dismissable = true,
   footer,
   children,
@@ -57,7 +59,10 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-6"
+      className={cx(
+        'fixed inset-0 flex items-center justify-center bg-slate-950/70 p-6',
+        overlayClassName ?? 'z-50',
+      )}
       data-testid="modal-overlay"
       onMouseDown={(e) => {
         if (dismissable && e.target === e.currentTarget) onClose?.();

@@ -325,7 +325,15 @@ export function createTerrain(contract: Contract): TerrainSampler;   // memoizad
 
 ---
 
-## 7. Flags de depuração (`?debug=1`)
+## 7. Depuração
+
+O painel do jogo abre ao digitar `i want to debug` fora de campos editáveis, sem pressionar Enter. Ele pausa a simulação enquanto está aberto e contém as próprias instruções. Selecionar um contrato dá acesso ao marcador, planejamento, voo, processamento, relatório ou conclusão direta. A opção de avanço marca como concluídos os contratos anteriores na ordem do catálogo. Também é possível rever a introdução e a cena final e saltar para depois da campanha principal ou para a conclusão de todo o catálogo.
+
+As alterações de saldo e progressão entram no save. Os saltos podem substituir a missão ativa. A conclusão direta registra o contrato, setor do museu, souvenir, XP e reputação, sem pagamento em dinheiro. Resultados anteriores e missões de outros contratos na fila são preservados. A introdução e o final podem ser revistos sem reiniciar o save.
+
+### 7.1. Ferramentas de QA (`?debug=1`)
+
+As opções de URL e o painel F9 funcionam em desenvolvimento e em builds com `--mode qa`.
 
 | Parâmetro | Efeito |
 | :--- | :--- |
@@ -339,7 +347,7 @@ export function createTerrain(contract: Contract): TerrainSampler;   // memoizad
 | `souvenirs=1` | Os 18 souvenirs na estante (para examinar todos, office §5.1, ADR-036) |
 | `skipIntro=1` | `flags.introSeen = true` |
 
-O painel `F9` mostra o estado da store (JSON resumido), os botões de transição e as ações rápidas (dar dinheiro, completar contrato, gerar missão pendente).
+O painel `F9` mostra o estado da store (JSON resumido), os botões de transição e as ações rápidas (dar dinheiro, mapear setores, gerar missão pendente).
 
 ---
 

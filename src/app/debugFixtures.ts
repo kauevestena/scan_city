@@ -30,8 +30,7 @@ import { createTerrain } from '@/world/terrain/createTerrain';
 import { getDebugFlags, type DebugFlags } from './debugFlags';
 
 /**
- * Estado e payloads de teste para depuração (architecture §7): `?screen=` e as ações rápidas do
- * painel F9. Nada aqui roda sem `?debug=1`.
+ * Estado e payloads de teste compartilhados pelo painel do jogo e pelas ferramentas de QA.
  */
 export const DEBUG_CONTRACT_ID = 'C00';
 
@@ -150,7 +149,8 @@ function contractDebugMission(contract: Contract, withData: boolean): MissionDat
     groundPoints: referencePoints(contract, terrain, snap),
   });
   if (withData) return mission;
-  return { ...mission, shots: [], sorties: [], completedLines: [], status: 'PLANNING' };
+  const { lidar: _lidar, ...planned } = mission;
+  return { ...planned, shots: [], sorties: [], completedLines: [], status: 'PLANNING' };
 }
 
 /** Missão de teste; com `withData`, inclui as 96 fotos do plano de referência. */
@@ -247,7 +247,7 @@ export function mapAllSectors(store: Store = useGameStore): void {
  * que vem no combo), como se ele o tivesse comprado. Assim o relatório avalia o que o plano
  * promete (o RTK só conta com o kit possuído).
  */
-function prepareContractState(store: Store, contractId: string): void {
+export function prepareContractState(store: Store, contractId: string): void {
   const contract = findContract(contractId);
   if (!contract) return;
   const ref = contract.referencePlan;

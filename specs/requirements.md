@@ -60,7 +60,9 @@ Se o navegador recusar o armazenamento (`localStorage` bloqueado pelos cookies o
 **REQ-CORE-006: Determinismo.** O sistema deve gerar terreno, objetos, resíduos de GCP, eventos de campo e lances do rival a partir de um PRNG seedado. Com a mesma seed e as mesmas entradas, o resultado é idêntico.
 - *Aceite:* o teste gera duas vezes o terreno e o relatório de um contrato e compara igualdade profunda.
 
-**REQ-CORE-007: Flags de depuração.** Onde a URL contiver `?debug=1`, o sistema deve:
+**REQ-CORE-007: Modo de depuração.** No jogo publicado, a sequência de teclado `i want to debug`, com letras minúsculas e os três espaços, abre o painel sem atalho, botão, dica ou opção de URL. O painel mostra as instruções de uso, permite definir o saldo, saltar para as etapas de qualquer contrato e concluir desafios ou marcos da campanha.
+
+Em desenvolvimento e no build explícito de QA, onde a URL contiver `?debug=1`, o sistema deve:
 - habilitar o overlay de FPS;
 - habilitar os parâmetros `seed`, `screen`, `autopilot`, `unlockAll`, `money` e `skipIntro`;
 - habilitar o painel `F9` e as galerias `?screen=UIKIT` e `?screen=SOUNDBOARD`.

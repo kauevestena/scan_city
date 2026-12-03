@@ -5,7 +5,7 @@ import { getDebugFlags } from '@/app/debugFlags';
 import { DebugOverlay } from '@/app/DebugOverlay';
 import { FpsOverlay } from '@/app/FpsOverlay';
 import { InputDriver } from '@/app/InputDriver';
-import { PauseOverlay } from '@/app/PauseOverlay';
+import { GameDebugOverlay } from '@/app/GameDebugOverlay';
 import { ScreenRouter } from '@/app/ScreenRouter';
 import { ScreenTransition } from '@/app/ScreenTransition';
 import { SoundBoard } from '@/app/SoundBoard';
@@ -27,12 +27,13 @@ const TOP_BAR_SCREENS: ReadonlySet<ScreenId> = new Set([
 
 function GameLayout() {
   const screen = useGameStore((s) => s.session.screen);
+  const screenRevision = useGameStore((s) => s.session.debugScreenRevision);
   return (
     <div className="flex h-full w-full flex-col">
       {TOP_BAR_SCREENS.has(screen) && <TopBar />}
       <div className="min-h-0 flex-1">
         <ScreenTransition>
-          <ScreenRouter />
+          <ScreenRouter key={screenRevision} />
         </ScreenTransition>
       </div>
     </div>
@@ -60,8 +61,8 @@ export function App() {
       ) : (
         <>
           <GameLayout />
-          <PauseOverlay />
-          <DebugOverlay />
+          <GameDebugOverlay />
+          {flags.debug && <DebugOverlay />}
         </>
       )}
       <InputDriver />

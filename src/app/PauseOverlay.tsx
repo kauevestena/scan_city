@@ -32,21 +32,21 @@ const TITLES: Record<View, string> = {
  * A pausa não é uma tela: é `session.paused` com este overlay por cima da tela atual (REQ-CORE-003).
  * A ação `PAUSE` (Esc/M, Menu/Options) alterna a pausa, mas não abre por cima de outro modal.
  */
-export function PauseOverlay() {
+export function PauseOverlay({ suspended = false }: { suspended?: boolean } = {}) {
   const paused = useGameStore((s) => s.session.paused);
 
   useEffect(() => {
     const manager = InputManager.get();
     return manager.onAction((event) => {
-      if (event.action !== 'PAUSE') return;
+      if (suspended || event.action !== 'PAUSE') return;
       const { session } = useGameStore.getState();
       if (session.paused) useGameStore.getState().setPaused(false);
       else if (!manager.hasModalLayer) useGameStore.getState().setPaused(true);
     });
-  }, []);
+  }, [suspended]);
 
   // O menu monta ao pausar e desmonta ao retomar: a aba e as confirmações voltam ao começo.
-  return paused ? <PauseMenu /> : null;
+  return paused && !suspended ? <PauseMenu /> : null;
 }
 
 const resume = () => useGameStore.getState().setPaused(false);

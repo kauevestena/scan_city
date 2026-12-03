@@ -26,7 +26,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    command:
+      'npm run build -- --mode qa --outDir node_modules/.cache/scan-city-qa && ' +
+      'npm run preview -- --outDir node_modules/.cache/scan-city-qa --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: !CI,
     timeout: 120_000,
