@@ -4,8 +4,14 @@ import viteConfig from './vite.config.ts';
 /** Os testes de desafio do voo (ADR-032): pesados, rodam depois dos outros, sem disputar CPU. */
 const CHALLENGE = 'src/engines/flight/challenge/**/*.test.ts';
 
-/** O teste de fatias mede tempo real; mantenha-o fora dos grupos concorrentes. */
-const RASTER_TIMING = 'src/engines/raster/products.test.ts';
+/** Orçamentos medidos no relógio de parede não devem disputar CPU entre suítes. */
+const PERFORMANCE = [
+  'src/engines/raster/pointCloud.test.ts',
+  'src/engines/raster/products.test.ts',
+  'src/screens/field/FieldSetupScreen.test.tsx',
+  'src/world/terrain/terrain.test.ts',
+  'src/world/terrain/biomes/{agriPlateau,amazon,coastalEstuary,colonialCenter,openPitMine,riftCraters,riftCubes,riftFairyForest,riftIronTrench,urbanVertical}.test.ts',
+];
 
 export default mergeConfig(
   viteConfig,
@@ -22,7 +28,7 @@ export default mergeConfig(
           test: {
             name: 'unit',
             include: ['src/**/*.test.{ts,tsx}'],
-            exclude: [CHALLENGE, RASTER_TIMING],
+            exclude: [CHALLENGE, ...PERFORMANCE],
             sequence: { groupOrder: 0 },
           },
         },
@@ -38,8 +44,9 @@ export default mergeConfig(
         {
           extends: true,
           test: {
-            name: 'raster-timing',
-            include: [RASTER_TIMING],
+            name: 'performance',
+            include: PERFORMANCE,
+            fileParallelism: false,
             sequence: { groupOrder: 2 },
           },
         },
