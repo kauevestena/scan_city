@@ -1,6 +1,6 @@
 // QA: entradas aleatórias ("macaco") e medição de memória ("soak") contra o build de produção.
 //
-//   npm run build && npm run preview                       # em outro terminal (porta 4173)
+//   npm run build -- --mode qa && npm run preview                       # em outro terminal (porta 4173)
 //   npm run qa:random -- --screen=SURVEY_FLIGHT --contract=C03 --seconds=90 --seed=7
 //   npm run qa:random -- --soak --seconds=480              # mede a memória a cada 30 s
 //

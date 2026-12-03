@@ -44,14 +44,15 @@ interface Job {
   report: QualityReport;
   inField: boolean;
   withStaff: boolean;
+  skipPipeline: boolean;
   speed: number;
 }
 
 /** LOADING: lê o payload e avalia a missão uma vez, na montagem. */
 function loadJob(): Job | null {
   const state = useGameStore.getState();
-  const payload = state.session.payload as { missionId?: unknown; inField?: unknown } | undefined;
-  if (typeof payload?.missionId !== 'string') return null;
+  const payload = state.session.payload;
+  if (!payload || !('inField' in payload)) return null;
   const mission = findMissionToProcess(state, payload.missionId);
   if (!mission) return null;
   const inField = payload.inField === true;
@@ -64,7 +65,14 @@ function loadJob(): Job | null {
     ownsVan ? getVehicle('LAB_VAN') : undefined,
   );
   const withStaff = Object.values(state.staff).some((n) => n > 0);
-  return { mission, report: evaluateForState(state, mission, inField), inField, withStaff, speed };
+  return {
+    mission,
+    report: evaluateForState(state, mission, inField),
+    inField,
+    withStaff,
+    speed,
+    skipPipeline: payload.skipPipeline === true,
+  };
 }
 
 /** Processamento e relatório (processing-results §3–§5). */
@@ -103,7 +111,9 @@ function Processing({ job }: { job: Job }) {
     );
   }, [report.processingTimeS, job.withStaff, mission]);
   const durations = useMemo(() => stages.map((st) => st.durationS), [stages]);
-  const [progress, setProgress] = useState<PipelineProgress>(() => pipelineAt(0, durations));
+  const [progress, setProgress] = useState<PipelineProgress>(() =>
+    pipelineAt(job.skipPipeline ? Infinity : 0, durations),
+  );
   const [tab, setTab] = useState<ReportTab>('SUMMARY');
   // A falha crítica (fora do replay) pode ter levado o contrato para a MegaMap.
   const stolen =

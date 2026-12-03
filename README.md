@@ -76,9 +76,9 @@ O jogo se joga do começo ao fim só com o teclado ou só com o controle (REQ-NF
 
 Na primeira execução do `npm run e2e` numa máquina nova, instale o navegador: `npx playwright install chromium`. A suíte completa (141 testes) leva cerca de 18 minutos no Chromium e 22 no Firefox, e o CI a roda no Chromium em todo pull request e no Firefox toda semana; `npx playwright test tests/e2e/<arquivo>.spec.ts` roda um arquivo só.
 
-## Depuração (`?debug=1`)
+## Ferramentas de QA
 
-Os parâmetros abaixo só valem com `debug=1`; sem ele a URL é ignorada.
+As opções abaixo funcionam com `?debug=1` no servidor de desenvolvimento ou em um build local de QA. Para usar as opções na prévia, rode `npm run build -- --mode qa && npm run preview`.
 
 | Parâmetro           | Efeito                                                                                                                  |
 | :------------------ | :---------------------------------------------------------------------------------------------------------------------- |

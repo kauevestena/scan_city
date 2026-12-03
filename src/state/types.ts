@@ -28,7 +28,7 @@ export interface ScreenPayloads {
   WORLD_MAP: { outcome: 'QUEUED' | 'FAILED' | 'ABORTED' } | undefined;
   FIELD_SETUP: { contractId: string; rivalAdjustment: number } | { missionId: string };
   SURVEY_FLIGHT: { missionId: string };
-  PROCESSING_RESULTS: { missionId: string; inField: boolean };
+  PROCESSING_RESULTS: { missionId: string; inField: boolean; skipPipeline?: boolean };
   HOLO_TABLE_VIEW: { focusSectorId?: string } | undefined;
   INFOGRAPHIC_LAB: { panel?: string } | undefined;
 }
@@ -45,6 +45,8 @@ export interface SessionState {
   screen: ScreenId;
   payload: ScreenPayload;
   paused: boolean;
+  /** Remonta a tela quando a depuração salta para outra etapa na mesma tela. */
+  debugScreenRevision?: number;
   toasts: ToastData[];
   activeModal: string | null;
   /** Últimas 50 transações, só em memória (progression §4). */

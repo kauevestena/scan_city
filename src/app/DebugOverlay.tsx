@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { DebugPanel } from './DebugPanel';
-import { getDebugFlags } from './debugFlags';
 
 /**
  * Painel de depuração flutuante (architecture §7), aberto com F9 sobre as telas reais. Só existe
@@ -19,7 +18,7 @@ export function DebugOverlay() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  if (!getDebugFlags().debug || !open) return null;
+  if (!open) return null;
   return (
     <div
       className="fixed top-14 left-2 z-[65] max-h-[calc(100vh-4rem)] overflow-y-auto"

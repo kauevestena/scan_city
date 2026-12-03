@@ -2200,6 +2200,16 @@ Uma tarefa por fenda, **nesta ordem**: T060 = R01, T061 = R02, T062 = R08, T063 
 - **Arquivos (efetivos):** ~ `package.json`, `playwright.config.ts`, `.github/workflows/pages.yml`; \+ `.github/workflows/e2e-firefox.yml`; ~ `README.md`, `specs/{decisions,requirements,tasks,README}.md`, `specs/design/architecture.md`.
 - **Status:** ✅
 
+### T105 — Painel de depuração oculto
+
+- **REQ.** REQ-CORE-007
+- **Spec.** [Arquitetura §7](design/architecture.md), [ADR-040](decisions.md)
+- **Aceite.**
+  - [x] O painel fica invisível até a sequência literal de teclado.
+  - [x] O painel explica como definir o saldo, saltar etapas, concluir contratos e atingir os marcos da campanha.
+  - [x] O build publicado ignora os atalhos e parâmetros de QA.
+- **Verificação.** `npm run verify` e testes de depuração no navegador.
+
 ---
 
 ## Matriz de rastreabilidade (REQ → spec → tarefas)
@@ -2214,7 +2224,7 @@ Uma tarefa por fenda, **nesta ordem**: T060 = R01, T061 = R02, T062 = R08, T063 
 | REQ-CORE-004 | Persistência e autosave | [architecture](design/architecture.md), [data-model](design/data-model.md) | T006, T027 | ✅ |
 | REQ-CORE-005 | Migração e corrupção de save | [architecture](design/architecture.md), [data-model](design/data-model.md) | T006 | ✅ |
 | REQ-CORE-006 | Determinismo | [architecture](design/architecture.md), [terrain](design/terrain.md) | T002, T017 | ✅ |
-| REQ-CORE-007 | Flags de depuração | [architecture](design/architecture.md) | T005 | ✅ |
+| REQ-CORE-007 | Depuração | [architecture](design/architecture.md) | T005, T105 | ✅ |
 | REQ-CORE-008 | Game loop e Canvas | [architecture](design/architecture.md), [survey-flight](features/survey-flight.md) | T007 | ✅ |
 | REQ-CORE-009 | Novo jogo | [architecture](design/architecture.md), [progression](features/progression.md) | T006, T075 | ✅ |
 | REQ-INP-001 | Teclado e mouse | [input](design/input.md), [world-map](features/world-map.md) | T008 | ✅ |

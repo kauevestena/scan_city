@@ -382,3 +382,10 @@
 - **Alternativas descartadas:** rodar a cobertura só no CI, com o `verify` local sem ela (o `verify` deixaria de ser "o que cada commit precisa passar"); E2E só agendado, sem barrar a publicação (deixaria a regressão chegar ao site); Firefox em todo pull request (mais ~22 min por PR, para um navegador que a suíte já passou inteiro na T083).
 - **Consequências:** o REQ-NFR-003 e o REQ-NFR-009 passam a ser conferidos pelo CI. Um teste E2E instável que falhe duas vezes barra a publicação até ser consertado (nunca pulado). O CI novo só roda num pull request ou na `main`. Registrado na T104.
 - **Status:** Aceita · 2026-11-28
+
+
+### ADR-040 — Painel de depuração oculto no jogo
+
+- **Motivo.** Testar qualquer etapa do jogo com o teclado, inclusive no build publicado.
+- **Decisão.** A sequência exata abre um painel temporário com instruções, saldo, seleção de contratos e marcos da campanha. Os saltos preparam os dados da tela de destino e remontam essa tela. Alterações de progressão usam o save existente. Os parâmetros de URL e o painel F9 ficam nos builds de desenvolvimento e de QA.
+- **Status.** Aceita · 2026-12-03

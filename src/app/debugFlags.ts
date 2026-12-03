@@ -77,6 +77,7 @@ let cached: DebugFlags | null = null;
 
 /** Flags da URL atual, lidas uma vez. */
 export function getDebugFlags(): DebugFlags {
+  if (import.meta.env.PROD && import.meta.env.MODE !== 'qa') return NO_DEBUG;
   cached ??= parseDebugFlags(window.location.search);
   return cached;
 }
