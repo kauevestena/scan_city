@@ -6,3 +6,6 @@ playwright-report
 *.tsbuildinfo
 .DS_Store
 *.local
+
+# Local editor workspace settings
+/.vscode/
