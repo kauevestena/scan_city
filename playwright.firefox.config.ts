@@ -10,7 +10,11 @@ export default defineConfig({
   projects: [
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 720 } },
+      use: {
+        ...devices['Desktop Firefox'],
+        locale: 'pt-BR',
+        viewport: { width: 1280, height: 720 },
+      },
     },
   ],
 });
