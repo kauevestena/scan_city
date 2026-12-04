@@ -49,7 +49,7 @@ Dependências de runtime permitidas: `react`, `react-dom`, `zustand`, `lucide-re
 - **Imports:** alias `@/` aponta para `src/`.
 - **Idioma:**
   - Identificadores no código em **inglês**.
-  - Textos visíveis ao jogador em **pt-BR**, centralizados em `src/data/strings.ts` ou nos arquivos de conteúdo.
+  - Textos visíveis ao jogador em **pt-BR e en**, centralizados em `src/data/strings.pt.ts`/`strings.en.ts` (via `STRINGS`) ou nos arquivos de conteúdo.
   - Comentários em pt-BR ou inglês, só quando explicam o *porquê*.
 - **Formatação numérica:** pt-BR com vírgula decimal e moeda `R$ 12.345,00`, via `Intl.NumberFormat('pt-BR')`.
 - **Funções puras** sempre que possível. Efeitos colaterais isolados em hooks, engines e na store.

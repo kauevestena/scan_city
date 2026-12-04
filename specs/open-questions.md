@@ -28,7 +28,7 @@
 - **Aberta em:** 2026-11-13
 - **Contexto:** a spec define só pt-BR. Os textos já estão centralizados em `src/data`.
 - **Padrão provisório:** só pt-BR, sem infraestrutura de i18n.
-- **Resolução:** —
+- **Resolução:** 2026-12-04 — o jogo é bilíngue (pt-BR e en). O idioma é uma configuração (`auto` segue o navegador), resolvido na carga e aplicado ao recarregar. `src/data/strings.pt.ts` é a fonte; `strings.en.ts` é tipado contra ela. Conteúdo (contratos, souvenirs, catálogo) ainda só em pt-BR.
 
 ### OQ-003 — Controles Nintendo (Switch Pro) e outros
 - **Aberta em:** 2026-11-13
