@@ -11,6 +11,7 @@ export function defaultSettings(): Settings {
     reduceFlashes: false,
     showFps: false,
     gnssNav: true,
+    language: 'auto',
   };
 }
 

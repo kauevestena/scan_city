@@ -1,3 +1,4 @@
+import { INTL_TAG } from '@/i18n/locale';
 /** Regras do editor de emblema da empresa (catalog §10, REQ-PRG-008). */
 import type { Emblem, EmblemIcon, EmblemShape } from '@/types';
 
@@ -17,7 +18,7 @@ export const MAX_INITIALS = 4;
 /** Sigla válida: maiúsculas e números, no máximo 4. Tira o que não for letra ou número. */
 export function sanitizeInitials(raw: string): string {
   return raw
-    .toLocaleUpperCase('pt-BR')
+    .toLocaleUpperCase(INTL_TAG)
     .replace(/[^\p{L}\p{N}]/gu, '')
     .slice(0, MAX_INITIALS);
 }

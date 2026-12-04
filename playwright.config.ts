@@ -18,6 +18,8 @@ export default defineConfig({
     trace: 'off',
     screenshot: CI ? 'only-on-failure' : 'off',
     viewport: { width: 1280, height: 720 },
+    // Os testes assumem pt-BR; o idioma automático seguiria o navegador (en-US).
+    locale: 'pt-BR',
   },
   projects: [
     {

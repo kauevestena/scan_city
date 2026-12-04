@@ -2,7 +2,7 @@
 
 Simulador RPG de gerenciamento, exploração e engenharia cartográfica. O jogador herda a oficina de um agrimensor analógico, funda a **GeoSurvey Soluções Cartográficas** e aprende **fotogrametria e LiDAR jogando**: as fórmulas reais (GSD, sobreposição, base aérea, densidade de pontos, RMSE e PEC-PCD) decidem se cada missão dá certo. O dinheiro dos contratos financia o **Grande Museu da Terra**, uma mesa topográfica holográfica que cresce conforme o mundo é mapeado, e as fendas dimensionais paródicas guardam os contratos secretos.
 
-O jogo roda inteiro no navegador, sem servidor e sem arquivo externo: o terreno é gerado por seed, a arte é desenhada no Canvas 2D e o som é sintetizado na Web Audio. O texto do jogo está em português do Brasil.
+O jogo roda inteiro no navegador, sem servidor e sem arquivo externo: o terreno é gerado por seed, a arte é desenhada no Canvas 2D e o som é sintetizado na Web Audio. O jogo é bilíngue (português do Brasil e inglês): o idioma fica em Configurações e, por padrão, segue o navegador. Os textos de contratos, souvenirs e catálogo ainda existem só em português.
 
 ## Jogar online
 

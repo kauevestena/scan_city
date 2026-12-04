@@ -1,4 +1,6 @@
 import { STRINGS } from '@/data/strings';
+import { LANGUAGE_SETTINGS } from '@/i18n/locale';
+import { writeSettings } from '@/state/persistence';
 import { useGameStore } from '@/state/store';
 import type { Settings } from '@/types';
 import { Button, cx, FOCUS_RING, Slider } from '@/ui';
@@ -53,6 +55,13 @@ function SwitchRow({
 export function SettingsPanel() {
   const settings = useGameStore((s) => s.settings);
   const setSetting = useGameStore((s) => s.setSetting);
+  /** O idioma é lido na carga dos módulos: grava a configuração e recarrega a página. */
+  const changeLanguage = (language: Settings['language']) => {
+    if (language === settings.language) return;
+    setSetting('language', language);
+    writeSettings({ ...useGameStore.getState().settings, language });
+    window.location.reload();
+  };
   return (
     <div className="flex flex-col gap-4" data-testid="settings-panel">
       <Slider
@@ -96,6 +105,25 @@ export function SettingsPanel() {
             </Button>
           ))}
         </div>
+      </div>
+      <div role="group" aria-label={P.language} className="flex flex-col gap-1.5">
+        <span className="text-sm text-slate-300">{P.language}</span>
+        <div className="flex gap-2">
+          {LANGUAGE_SETTINGS.map((l) => (
+            <Button
+              key={l}
+              size="sm"
+              variant={settings.language === l ? 'primary' : 'secondary'}
+              aria-pressed={settings.language === l}
+              data-testid={`setting-language-${l}`}
+              className="flex-1"
+              onClick={() => changeLanguage(l)}
+            >
+              {P.languageNames[l]}
+            </Button>
+          ))}
+        </div>
+        <span className="text-xs text-slate-400">{P.languageReload}</span>
       </div>
       <SwitchRow
         label={P.reduceFlashes}

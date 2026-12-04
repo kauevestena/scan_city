@@ -1,4 +1,5 @@
 import type { MissionData, SaveGame, Settings } from '@/types';
+import { isLanguageSetting } from '@/i18n/locale';
 import { migrateSave, SAVE_VERSION } from './migrations';
 import { defaultSettings } from './slices/settingsSlice';
 
@@ -328,6 +329,7 @@ export function loadSettings(storage: KeyValueStorage = browserStorage()): Setti
     reduceFlashes: isBool(parsed.reduceFlashes) ? parsed.reduceFlashes : defaults.reduceFlashes,
     showFps: isBool(parsed.showFps) ? parsed.showFps : defaults.showFps,
     gnssNav: isBool(parsed.gnssNav) ? parsed.gnssNav : defaults.gnssNav,
+    language: isLanguageSetting(parsed.language) ? parsed.language : defaults.language,
   };
 }
 
