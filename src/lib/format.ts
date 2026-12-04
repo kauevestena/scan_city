@@ -1,8 +1,8 @@
 /**
- * Formatação pt-BR (constitution §3). Entradas sempre em SI ou centavos;
+ * Formatação conforme o idioma (pt-BR ou en) (constitution §3). Entradas sempre em SI ou centavos;
  * a conversão de unidade acontece só aqui, na camada de apresentação.
  */
-const LOCALE = 'pt-BR';
+import { INTL_TAG as LOCALE, LOCALE as ACTIVE } from '@/i18n/locale';
 
 const brl = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'BRL' });
 const numberFormatters = new Map<number, Intl.NumberFormat>();
@@ -29,7 +29,8 @@ export function formatBRL(cents: number): string {
 
 /** Fração (0,85) → "85 %". */
 export function formatPct(fraction: number, decimals = 0): string {
-  return `${formatNumber(fraction * 100, decimals)} %`;
+  const sep = ACTIVE === 'en' ? '' : ' ';
+  return `${formatNumber(fraction * 100, decimals)}${sep}%`;
 }
 
 /** Segundos → "mm:ss" (os minutos passam de 59 em durações longas). */

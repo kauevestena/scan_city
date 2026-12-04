@@ -43,6 +43,8 @@ export interface Settings {
   showFps: boolean;
   /** Navegação GNSS no mapa-múndi: a seta até a próxima missão (world-map §5.6). */
   gnssNav: boolean;
+  /** Idioma da interface; `auto` segue o navegador (muda ao recarregar a página). */
+  language: 'auto' | 'pt-BR' | 'en';
 }
 
 export type Facing = 'N' | 'S' | 'E' | 'W';

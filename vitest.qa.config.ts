@@ -11,7 +11,7 @@ export default mergeConfig(
     test: {
       globals: true,
       environment: 'jsdom',
-      setupFiles: ['./src/test/setup.ts'],
+      setupFiles: ['./src/test/forceLocale.ts', './src/test/setup.ts'],
       include: ['src/**/*.qa.ts'],
       testTimeout: 1_800_000,
     },

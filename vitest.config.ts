@@ -19,7 +19,7 @@ export default mergeConfig(
     test: {
       globals: true,
       environment: 'jsdom',
-      setupFiles: ['./src/test/setup.ts'],
+      setupFiles: ['./src/test/forceLocale.ts', './src/test/setup.ts'],
       // O teste de tokens lê index.css como texto (`?raw`).
       css: true,
       projects: [
